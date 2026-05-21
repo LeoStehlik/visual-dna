@@ -1,5 +1,7 @@
 # visual-dna
 
+[![Validate](https://github.com/LeoStehlik/visual-dna/actions/workflows/validate.yml/badge.svg)](https://github.com/LeoStehlik/visual-dna/actions/workflows/validate.yml)
+
 Extract a visual identity from screenshots, images, or URLs, turn it into structured Design DNA JSON, then reuse that DNA to generate matching UI.
 
 The skill captures three layers:
@@ -42,6 +44,23 @@ I have this Design DNA JSON. Build a dashboard for this content in the same styl
 Extract the design DNA from this screenshot and generate a matching landing page.
 ```
 
+## Proof Artifact
+
+The repo includes [`examples/sample-design-dna.json`](examples/sample-design-dna.json), a complete sample profile that follows the schema described in [`references/schema.md`](references/schema.md).
+
+Validate it locally:
+
+```bash
+make validate
+```
+
+The GitHub Actions workflow runs the same checks on every push:
+
+- `SKILL.md` declares `name: visual-dna`
+- README includes the ClawHub install command
+- the sample Design DNA JSON parses cleanly
+- the sample includes the required top-level sections: `meta`, `design_system`, `design_style`, and `visual_effects`
+
 ## Why It Exists
 
 "Make it look like this" is not a stable spec. Design DNA turns a reference into a reusable, reviewable JSON asset.
@@ -58,15 +77,20 @@ Once extracted, the DNA can be:
 ```text
 visual-dna/
 ├── SKILL.md
+├── examples/
+│   └── sample-design-dna.json
 ├── references/
 │   ├── generation-guide.md
 │   └── schema.md
+├── .github/workflows/
+│   └── validate.yml
+├── Makefile
 └── README.md
 ```
 
 ## Status
 
-Public skill bundle, published on ClawHub as `visual-dna@0.1.0`.
+Usable public skill bundle, published on ClawHub as `visual-dna@0.1.0`.
 
 ## License
 
