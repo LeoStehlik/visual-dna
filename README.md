@@ -1,112 +1,73 @@
-# design-dna
+# visual-dna
 
-Turn any reference design into a structured, reusable Design DNA JSON. Apply it to any content. Reuse it everywhere.
+Extract a visual identity from screenshots, images, or URLs, turn it into structured Design DNA JSON, then reuse that DNA to generate matching UI.
 
-Extract visual identity from screenshots, images, or URLs across three dimensions: design tokens, qualitative style, and visual effects. Then generate faithful implementations from that DNA. Works with any agent - Claude Code, Codex, OpenClaw, Cursor.
+The skill captures three layers:
 
-Inspired by [zanwei/design-dna](https://github.com/zanwei/design-dna). Built and adapted for use in our OpenClaw workflow.
+| Layer | What it records |
+| --- | --- |
+| `design_system` | Colour, typography, spacing, layout, shape, elevation, motion, and component rules |
+| `design_style` | Mood, composition, visual language, brand voice, and interaction personality |
+| `visual_effects` | Canvas, WebGL, particles, shaders, scroll effects, SVG animation, and other rendering details |
 
----
+Inspired by [zanwei/design-dna](https://github.com/zanwei/design-dna), adapted as an OpenClaw/Codex-friendly skill workflow.
 
-## The Three Dimensions
+## Install
 
-| Dimension | What it captures |
-|-----------|-----------------|
-| **design_system** | Colour, typography, spacing, layout, shape, elevation, motion, components |
-| **design_style** | Mood, visual language, composition, brand voice, interaction personality |
-| **visual_effects** | Canvas, WebGL, particles, shaders, scroll effects, SVG animations |
-
----
-
-## Three Phases
-
-**Analyze** - give it screenshots, images, or URLs. Get back a complete Design DNA JSON.
-
-**Generate** - give it DNA JSON + your content. Get back a self-contained HTML/CSS/JS implementation that faithfully matches the reference.
-
-**Structure** - ask to see the full schema. Useful before starting a new extraction.
-
-Phases can be chained or used standalone.
-
----
-
-## Why it matters
-
-"Make it look like that site" is not a spec. Design DNA JSON is.
-
-Once extracted, the JSON can be:
-- Committed to version control
-- Shared across teams
-- Fed to any agent for any future generation
-- Refined incrementally as the brand evolves
-
----
-
-## Pair with no-slop-ui
-
-Design DNA tells agents WHAT the design is.
-[no-slop-ui](https://github.com/LeoStehlik/no-slop-ui) tells agents what NOT to do.
-
-Together: faithful to reference, clean execution, no AI defaults slipping in.
-
----
-
-## Installation
-
-### OpenClaw
-
-Add your workspace skills directory to `openclaw.json`:
-
-```json
-{
-  "skills": {
-    "load": {
-      "extraDirs": ["/path/to/your/skills"]
-    }
-  }
-}
-```
-
-Clone into that directory:
+### OpenClaw / ClawHub
 
 ```bash
-git clone https://github.com/LeoStehlik/design-dna.git /path/to/your/skills/design-dna
+openclaw skills install visual-dna
 ```
 
-### Claude Code / Codex
+### Manual
 
-Copy the `design-dna` folder into `.agents/skills/` or `.claude/skills/`.
-
----
-
-## Usage
-
+```bash
+git clone https://github.com/LeoStehlik/visual-dna.git ~/.openclaw/workspace/skills/visual-dna
 ```
+
+For Claude Code, Codex, or other agent harnesses, copy this folder into the harness skill directory and load `SKILL.md`.
+
+## Use
+
+```text
 Analyse this website and extract its Design DNA: https://example.com
 ```
 
-```
-I have this Design DNA JSON. Build me a landing page for [product] in this style: [paste JSON]
-```
-
-```
-Extract the design DNA from this screenshot and generate a matching dashboard for our data
+```text
+I have this Design DNA JSON. Build a dashboard for this content in the same style.
 ```
 
----
-
-## What's Inside
-
-```
-design-dna/
-├── SKILL.md                           Core workflow + phase instructions
-└── references/
-    ├── schema.md                      Full Design DNA JSON schema
-    └── generation-guide.md            How to apply DNA to generate UI
+```text
+Extract the design DNA from this screenshot and generate a matching landing page.
 ```
 
----
+## Why It Exists
+
+"Make it look like this" is not a stable spec. Design DNA turns a reference into a reusable, reviewable JSON asset.
+
+Once extracted, the DNA can be:
+
+- committed to version control
+- reused across prompts, agents, and projects
+- refined as the brand evolves
+- paired with [no-slop-ui](https://github.com/LeoStehlik/no-slop-ui) so the generated UI stays faithful without drifting into generic AI defaults
+
+## Repository
+
+```text
+visual-dna/
+├── SKILL.md
+├── references/
+│   ├── generation-guide.md
+│   └── schema.md
+└── README.md
+```
+
+## Status
+
+Public skill bundle, published on ClawHub as `visual-dna@0.1.0`.
 
 ## License
 
-MIT - see [LICENSE](LICENSE)
+MIT. See [LICENSE](LICENSE).
