@@ -1,8 +1,9 @@
 ---
 name: visual-dna
-description: Extract, define, and apply visual design identity as machine-readable Design DNA. Use when: (1) analysing screenshots, images, or URLs to extract a structured design profile (tokens, style, visual effects), (2) generating UI from a Design DNA JSON + content, (3) capturing a brand's visual identity for reuse across projects. Triggers on "design DNA", "extract design style", "analyse design", "design tokens from reference", "generate design from JSON", "design system from screenshot", "design profile", "style guide JSON", "capture brand identity", "match this design". Works with any agent (Claude Code, Codex, OpenClaw). Output: structured JSON + self-contained HTML/CSS/JS.
+description: "Extract visual identity into reusable Design DNA JSON, then apply it to generate faithful UI from references."
+metadata:
+  version: "0.2.0"
 ---
-
 # Design DNA
 
 Extract visual identity from any reference. Apply it to any content. Reuse it everywhere.
