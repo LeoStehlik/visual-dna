@@ -15,11 +15,11 @@ The skill captures three layers:
 Inspired by [zanwei/design-dna](https://github.com/zanwei/design-dna), adapted as an OpenClaw/Codex-friendly skill workflow.
 
 
-## Activation and Asset Safety
+## Activation Boundary
 
 Use `visual-dna` for explicit visual identity extraction, reference-style analysis, brand/design-system capture, or generation from an existing Design DNA JSON. Do not route generic UI tasks through it unless the user supplied references or asked to match a reference.
 
-Only fetch user-provided or project-local assets. Avoid private intranet pages, authenticated dashboards, paid assets, and third-party brand material unless the user confirms that analysis is permitted. Review extracted Design DNA JSON before committing or sharing it because it can encode proprietary visual identity.
+When URLs or assets are supplied, the skill uses the references the user provided or assets already present in the project. It reports which references were used, but it does not try to judge ownership, sensitivity, or permission to analyze a reference; that remains a human decision.
 
 ## Install
 
@@ -97,7 +97,7 @@ visual-dna/
 
 ## Status
 
-Usable public skill bundle, published on ClawHub as `visual-dna@0.2.1`.
+Usable public skill bundle, published on ClawHub as `visual-dna@0.2.2`.
 
 ## License
 
