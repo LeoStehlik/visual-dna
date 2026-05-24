@@ -2,7 +2,7 @@
 name: visual-dna
 description: "Extract visual identity into reusable Design DNA JSON, then apply it to generate faithful UI from references."
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 # Design DNA
 
@@ -16,6 +16,13 @@ Three phases — use any combination:
 
 Read `references/schema.md` for the full field list.
 Read `references/generation-guide.md` for generation rules.
+
+
+## Activation and Asset Safety
+
+Use this skill only when the user explicitly asks for visual DNA extraction, style analysis, brand/design-system extraction, or generation from an existing Design DNA JSON. Do not activate it for generic UI tasks unless the user supplied references or asked to match a reference.
+
+Only fetch URLs or assets provided by the user or already present in the project. Do not fetch private intranet pages, authenticated dashboards, paid assets, or third-party brand material unless the user confirms they have permission to analyze them. Treat extracted Design DNA JSON as a reviewable artifact that may contain proprietary style information; ask before committing, publishing, or sharing it.
 
 ## The Three Dimensions
 
